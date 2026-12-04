@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>カテゴリ管理 - 私の日記</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>📁 カテゴリ管理</h1>
+        <a href="/" class="back-link">一覧に戻る</a>
+    </header>
+
+    <div class="container">
+        <!-- カテゴリ追加フォーム -->
+        <div class="diary-form">
+            <h2>新しいカテゴリを追加</h2>
+            <form action="/categories/add" method="POST">
+                <div class="form-group">
+                    <label>カテゴリ名</label>
+                    <input type="text" name="name" required
+                           placeholder="例: 趣味">
+                </div>
+                <button type="submit" class="submit-button">追加する</button>
+            </form>
+        </div>
+
+        <!-- カテゴリ一覧 -->
+        <div class="diaries-list">
+            <h2>登録済みカテゴリ</h2>
+
+            {% if categories|length == 0 %}
+            <div class="no-diary">
+                <p>カテゴリが登録されていません</p>
+            </div>
+            {% else %}
+            <div class="category-list">
+                {% for category in categories %}
+                <div class="category-item">
+                    <span class="category-name">{{ category.name }}</span>
+                    <form action="/categories/delete/{{ category.id }}" method="POST"
+                          onsubmit="return confirm('このカテゴリを削除しますか？\n※紐づく日記のカテゴリは「なし」になります')">
+                        <button type="submit" class="delete-button-small">削除</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
