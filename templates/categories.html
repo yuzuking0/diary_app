@@ -29,6 +29,16 @@
         <div class="diaries-list">
             <h2>登録済みカテゴリ</h2>
 
+            <!-- 並び替え -->
+            <div class="sort-links">
+                並び順：
+                {% if sort == 'id' %}
+                <a href="/categories">名前順</a> | <strong>ID昇順</strong>
+                {% else %}
+                <strong>名前順</strong> | <a href="/categories?sort=id">ID昇順</a>
+                {% endif %}
+            </div>
+
             {% if categories|length == 0 %}
             <div class="no-diary">
                 <p>カテゴリが登録されていません</p>

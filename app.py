@@ -16,11 +16,12 @@ def get_db_connection():
     return conn
 
 
-# 全カテゴリを取得する関数
-def get_categories():
+# 全カテゴリを取得する関数（sort='id' ならID昇順、それ以外は名前順）
+def get_categories(sort='name'):
+    order_by = 'id ASC' if sort == 'id' else 'name'
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute('SELECT * FROM categories ORDER BY name')
+    cursor.execute(f'SELECT * FROM categories ORDER BY {order_by}')
     categories = cursor.fetchall()
     conn.close()
     return categories
@@ -184,8 +185,9 @@ def delete(diary_id):
 # カテゴリ管理ページ
 @app.route('/categories')
 def categories():
-    categories = get_categories()
-    return render_template('categories.html', categories=categories)
+    sort = request.args.get('sort', 'name')
+    categories = get_categories(sort)
+    return render_template('categories.html', categories=categories, sort=sort)
 
 
 # カテゴリ追加

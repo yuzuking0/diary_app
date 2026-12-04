@@ -434,3 +434,14 @@ header h1 {
 .delete-button-small:hover {
     transform: translateY(-2px);
 }
+
+/* カテゴリ並び替えリンク */
+.sort-links {
+    margin-bottom: 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.sort-links a {
+    color: #667eea;
+}
