@@ -386,11 +386,21 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;              /* タイトルとボタンの間にすき間を空ける */
     margin-bottom: 0.5rem;
 }
 
 .header-content .back-link {
     margin-top: 0;
+    white-space: nowrap;    /* ボタンの文字を途中で折り返さない */
+    flex-shrink: 0;         /* ボタンが押しつぶされないようにする */
+}
+
+/* 画面が狭いときはタイトルとボタンを縦に並べる */
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+    }
 }
 
 /* カテゴリ一覧 */
