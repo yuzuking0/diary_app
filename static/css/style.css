@@ -129,7 +129,8 @@ header h1 {
 .diary-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;   /* タイトルが複数行でも日付は上にそろえる */
+    gap: 1rem;                 /* タイトルと日付の間にすき間を空ける */
     margin-bottom: 1rem;
     padding-bottom: 1rem;
     border-bottom: 2px solid #f0f0f0;
@@ -139,17 +140,29 @@ header h1 {
     font-size: 1.3rem;
     color: #333;
     margin: 0;
+    overflow-wrap: anywhere;   /* URLなど空白のない長い文字列も折り返す */
 }
 
 .diary-date {
     color: #999;
     font-size: 0.9rem;
+    white-space: nowrap;       /* 日付を途中で折り返さない */
+    flex-shrink: 0;            /* 日付が押しつぶされないようにする */
+}
+
+/* 画面が狭いときは日付をタイトルの下に回す */
+@media (max-width: 600px) {
+    .diary-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
 }
 
 .diary-content {
     color: #555;
     line-height: 1.8;
     white-space: pre-wrap;   /* 改行を保持 */
+    overflow-wrap: anywhere;
 }
 
 /* ヘッダーの戻るリンク */
@@ -203,12 +216,14 @@ header h1 {
     color: #333;
     font-size: 1.8rem;
     margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;   /* 長いタイトルが枠からはみ出さないようにする */
 }
 
 .detail-content {
     color: #555;
     line-height: 2;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-size: 1.1rem;
     margin-bottom: 2rem;
 }
@@ -361,6 +376,7 @@ header h1 {
     align-items: center;
     gap: 0.5rem;
     flex-wrap: wrap;
+    min-width: 0;   /* 長いタイトルのとき、はみ出さずに縮められるようにする */
 }
 
 .category-badge {
