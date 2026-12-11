@@ -13,22 +13,22 @@ body {
 header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 2rem;
+    padding: 1.5rem 1rem;   /* モバイル（デフォルト）：余白は小さめ */
     text-align: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* タブレット以上（768px以上）：余白を広げる */
+@media (min-width: 768px) {
+    header {
+        padding: 2rem;
+    }
 }
 
 header h1 {
     /* 画面幅に合わせて文字サイズを変える（最小1.4rem〜最大2rem） */
     font-size: clamp(1.4rem, 5vw + 0.5rem, 2rem);
     overflow-wrap: anywhere;   /* それでも入りきらないときは画面からはみ出さず折り返す */
-}
-
-/* 画面が狭いときはヘッダーの余白を小さくする */
-@media (max-width: 480px) {
-    header {
-        padding: 1.5rem 1rem;
-    }
 }
 
 .container {
@@ -137,9 +137,10 @@ header h1 {
 
 .diary-header {
     display: flex;
+    flex-direction: column;    /* モバイル（デフォルト）：日付はタイトルの下 */
     justify-content: space-between;
     align-items: flex-start;   /* タイトルが複数行でも日付は上にそろえる */
-    gap: 1rem;                 /* タイトルと日付の間にすき間を空ける */
+    gap: 0.5rem;
     margin-bottom: 1rem;
     padding-bottom: 1rem;
     border-bottom: 2px solid #f0f0f0;
@@ -159,11 +160,11 @@ header h1 {
     flex-shrink: 0;            /* 日付が押しつぶされないようにする */
 }
 
-/* 画面が狭いときは日付をタイトルの下に回す */
-@media (max-width: 600px) {
+/* タブレット以上（768px以上）：タイトルと日付を横に並べる */
+@media (min-width: 768px) {
     .diary-header {
-        flex-direction: column;
-        gap: 0.5rem;
+        flex-direction: row;
+        gap: 1rem;             /* タイトルと日付の間にすき間を空ける */
     }
 }
 
@@ -289,7 +290,7 @@ header h1 {
 
 .search-inputs {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;   /* 3列 */
+    grid-template-columns: 1fr;   /* モバイル（デフォルト）：1列 */
     gap: 1rem;
     margin-bottom: 1rem;
 }
@@ -354,10 +355,10 @@ header h1 {
     transform: translateY(-2px);
 }
 
-/* レスポンシブ対応 */
-@media (max-width: 768px) {
+/* タブレット以上（768px以上）：検索欄を横3列に並べる */
+@media (min-width: 768px) {
     .search-inputs {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr 1fr;
     }
 }
 
@@ -409,6 +410,7 @@ header h1 {
 /* ヘッダーコンテンツ */
 .header-content {
     display: flex;
+    flex-direction: column; /* モバイル（デフォルト）：タイトルとボタンを縦に並べる */
     justify-content: space-between;
     align-items: center;
     gap: 1rem;              /* タイトルとボタンの間にすき間を空ける */
@@ -421,10 +423,10 @@ header h1 {
     flex-shrink: 0;         /* ボタンが押しつぶされないようにする */
 }
 
-/* 画面が狭いときはタイトルとボタンを縦に並べる */
-@media (max-width: 600px) {
+/* タブレット以上（768px以上）：タイトルとボタンを横に並べる */
+@media (min-width: 768px) {
     .header-content {
-        flex-direction: column;
+        flex-direction: row;
     }
 }
 
